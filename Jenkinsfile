@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -29,14 +30,22 @@ pipeline {
     }
 
     post {
+        always {
+            echo 'Generating Allure Report...'
+
+            allure([
+                includeProperties: false,
+                jdk: '',
+                results: [[path: 'allure-results']]
+            ])
+        }
+
         success {
             echo 'Playwright Pipeline Passed!'
         }
+
         failure {
             echo 'Playwright Pipeline Failed!'
-        }
-        always {
-            echo 'Pipeline execution completed.'
         }
     }
 }
